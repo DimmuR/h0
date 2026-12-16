@@ -1,0 +1,434 @@
+"""h0-a11y: criteria catalogue, roll-ups and diffs of accessibility audits.
+
+  h0-a11y.py catalogue WCAG_YAML EN_YAML OUT_DIR   rebuild criteria.json + criteria.md from OpenACR data
+  h0-a11y.py check RUN                              validate RUN/flows/*.json; exit 1 with the problems
+  h0-a11y.py rollup RUN                             write rollup.json, acr.md, flows.md, items.md, report.html in RUN
+  h0-a11y.py diff OLD_RUN NEW_RUN                   write NEW_RUN/diff.md: fixed, new, better, worse
+"""
+
+import html
+import json
+import os
+import sys
+from pathlib import Path
+
+import h0_page
+
+CATALOGUE = Path(__file__).resolve().parent.parent / "skills" / "h0-a11y" / "references" / "criteria.json"
+SEVERITY = {"blocker": 8, "serious": 4, "moderate": 2, "minor": 1}
+USAGE = {"daily": 3, "weekly": 2, "rare": 1}
+EFFORT = {"small": 1, "medium": 3, "big": 8}
+VERIFIED = ("axe", "keyboard", "tree", "screen-reader", "reading")
+DESIGN = {"none": 0, "maybe": 1, "likely": 2}
+EN_CHAPTERS = {
+    "en_301_549_functional_performance",
+    "en_301_549_generic_requirements",
+    "en_301_549_software",
+    "en_301_549_documentation_and_support_services",
+}
+REMARKS = {"4.1.1": "Obsolete in WCAG 2.2 (always satisfied); evaluate only for WCAG 2.1 / EN 301 549 v3.2.1 reports."}
+FLOW_FIELDS = ("flow", "title", "area", "usage", "checked", "findings")
+FINDING_FIELDS = ("key", "component", "criteria", "severity", "who", "summary", "verified", "proof", "effort")
+CHOICES = (("usage", USAGE), ("severity", SEVERITY), ("effort", EFFORT), ("verified", VERIFIED))
+CSS = """
+:root{--blocker:var(--bad);--serious:var(--wait);--moderate:var(--run);--minor:var(--idle);--ok:var(--good);--part:var(--wait)}
+body{line-height:1.5}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 60px}h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 8px}.meta{color:var(--muted)}a{color:var(--accent)}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.tile{background:var(--panel);border:1px solid var(--line);
+border-radius:8px;padding:10px 14px;min-width:110px}.tile b{display:block;font-size:22px}
+.blocker{--c:var(--blocker)}.serious{--c:var(--serious)}.moderate{--c:var(--moderate)}.minor{--c:var(--minor)}
+.dot{width:9px;height:9px;margin-right:6px;vertical-align:middle;background:var(--c,var(--minor))}
+.sev{color:color-mix(in srgb,var(--c) 78%,var(--fg));font-weight:600}
+table{width:100%}th,td{padding:6px 8px}th{font-size:13px}.tw{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}
+summary{padding:10px 12px;list-style:none}summary::-webkit-details-marker{display:none}
+.body{padding:0 14px 12px}.tag{font-size:12px;border-radius:10px;padding:1px 8px;margin-left:6px}
+.proof{display:flex;flex-wrap:wrap;gap:8px}.proof img{max-width:320px;border:1px solid var(--line);border-radius:6px}
+.st-Supports{color:color-mix(in srgb,var(--ok) 78%,var(--fg))}.st-Partially{color:color-mix(in srgb,var(--part) 78%,var(--fg))}
+.st-Does{color:color-mix(in srgb,var(--blocker) 78%,var(--fg))}.st-Not{color:var(--muted)}
+"""
+IMAGES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+
+
+def write(path, text):
+    """Writes a text file atomically: a temp file beside it, then a rename."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("w", encoding="utf-8") as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
+def load_catalogue(path=CATALOGUE):
+    """The criteria catalogue, criteria.json, as a list of rows."""
+    with Path(path).open(encoding="utf-8") as f:
+        return json.load(f)
+
+
+def catalogue(wcag_yaml, en_yaml, out_dir):
+    """Builds the catalogue from OpenACR yaml (WCAG 2.2 A and AA, EN 301 549 chapters beyond WCAG) and writes
+    criteria.json and criteria.md to out_dir; returns its rows."""
+    import yaml
+
+    with Path(wcag_yaml).open(encoding="utf-8") as f:
+        wcag = yaml.safe_load(f)
+    with Path(en_yaml).open(encoding="utf-8") as f:
+        en = yaml.safe_load(f)
+    rows = []
+    for ch in wcag["chapters"]:
+        level = ch["short_label"]
+        if level == "AAA":
+            continue
+        for c in ch["criteria"]:
+            rows.append({"id": c["id"], "name": c["handle"], "standard": "WCAG 2.2", "level": level,
+                         "url": f"https://www.w3.org/WAI/WCAG22/Understanding/{c['alt_id']}",
+                         "remark": REMARKS.get(c["id"], "")})
+    for ch in en["chapters"]:
+        if ch["id"] not in EN_CHAPTERS:
+            continue
+        for c in ch.get("criteria") or []:
+            rows.append({"id": c["id"], "name": c["handle"].removeprefix(c["id"]).strip(),
+                         "standard": "EN 301 549", "level": ch["label"].split(":")[0], "url": "", "remark": ""})
+    rows.sort(key=lambda r: (r["standard"] != "WCAG 2.2", [int(p) for p in r["id"].split(".")]))
+    out = Path(out_dir)
+    write(out / "criteria.json", json.dumps(rows, indent=1) + "\n")
+    lines = ["# Criteria catalogue", "",
+             "Generated by `h0-a11y.py catalogue` from GSA OpenACR data (CC0): WCAG 2.2 levels A and AA,",
+             "and the EN 301 549 chapters a web product can meet beyond WCAG (4, 5, 11, 12), clause ids from",
+             "OpenACR's V3.2.1 data (check them against the V4.1.1 text before an EU-edition ACR). Chapter 9",
+             "(web) is WCAG itself: V4.1.1 = WCAG 2.2. Do not edit by hand; regenerate.", "",
+             "| id | criterion | standard | level | note |", "| --- | --- | --- | --- | --- |"]
+    for r in rows:
+        name = f"[{r['name']}]({r['url']})" if r["url"] else r["name"]
+        lines.append(f"| {r['id']} | {name} | {r['standard']} | {r['level']} | {r['remark']} |")
+    write(out / "criteria.md", "\n".join(lines) + "\n")
+    return rows
+
+
+def load_flows(run):
+    """(file name, flow) of each flows/*.json of a run, in name order."""
+    flows = []
+    for p in sorted((Path(run) / "flows").glob("*.json")):
+        with p.open(encoding="utf-8") as f:
+            flows.append((p.name, json.load(f)))
+    return flows
+
+
+def finding_problems(run, where, f, ids):
+    """What is missing or invalid in one finding: fields, choices, criteria, proof files, design call."""
+    out = [f"{where}: missing {field}" for field in FINDING_FIELDS if not f.get(field)]
+    out += [f"{where}: {field} must be one of {', '.join(allowed)}" for field, allowed in CHOICES[1:]
+            if f.get(field) not in allowed]
+    out += [f"{where}: unknown criterion {cid}" for cid in f.get("criteria", []) if cid not in ids]
+    out += [f"{where}: proof {proof} not found" for proof in f.get("proof", []) if not (Path(run) / proof).exists()]
+    if "design" in f and f["design"] not in DESIGN:
+        out.append(f"{where}: design must be one of {', '.join(DESIGN)}")
+    if f.get("design") in ("maybe", "likely") and not f.get("design_why"):
+        out.append(f"{where}: design {f['design']} needs design_why")
+    return out
+
+
+def problems(run, cat=None):
+    """Everything wrong with a run's flow files; empty when the run can be rolled up."""
+    ids = {r["id"] for r in (cat or load_catalogue())}
+    flows = load_flows(run)
+    out = [] if flows else [f"{run}/flows: no flow files"]
+    for name, fl in flows:
+        out += [f"{name}: missing {field}" for field in FLOW_FIELDS if field not in fl]
+        if fl.get("usage") not in USAGE:
+            out.append(f"{name}: usage must be one of {', '.join(USAGE)}")
+        named = list(fl.get("checked", [])) + list(fl.get("not_applicable", {}))
+        out += [f"{name}: unknown criterion {cid}" for cid in named if cid not in ids]
+        for i, f in enumerate(fl.get("findings", [])):
+            out += finding_problems(run, f"{name} finding {i + 1}", f, ids)
+    return out
+
+
+def flow_impact(fl, sev):
+    """A finding's impact in a flow: severity times how often the flow is used, doubled for a public flow."""
+    return SEVERITY[sev] * USAGE[fl["usage"]] * (2 if fl.get("public") else 1)
+
+
+def criterion_status(passing, failing, na):
+    """The ACR conformance word for a criterion from its passing flows, failing findings and not-applicable notes."""
+    if failing:
+        worst = max(SEVERITY[f["severity"]] for f in failing)
+        if passing or worst < SEVERITY["serious"]:
+            return "Partially Supports"
+        return "Does Not Support"
+    if passing:
+        return "Supports"
+    if na:
+        return "Not Applicable"
+    return "Not Evaluated"
+
+
+def criterion_row(c, flows):
+    """A criterion with its status and the flows that pass, fail or skip it; None for an EN 301 549 row no flow
+    checked."""
+    cid = c["id"]
+    failing, passing, na = [], [], []
+    for fl in flows:
+        hits = [f for f in fl["findings"] if cid in f["criteria"]]
+        if hits:
+            failing += [{"flow": fl["flow"], "key": f["key"], "summary": f["summary"], "verified": f["verified"],
+                         "severity": f["severity"]} for f in hits]
+        elif cid in fl["checked"]:
+            passing.append(fl["flow"])
+        elif cid in fl.get("not_applicable", {}):
+            na.append(f"{fl['flow']}: {fl['not_applicable'][cid]}")
+    if c["standard"] == "EN 301 549" and not (failing or passing or na):
+        return None
+    return {**c, "status": criterion_status(passing, failing, na), "passing": passing, "failing": failing,
+            "not_applicable": na}
+
+
+def add_to_item(items, fl, f):
+    """Merges a finding into its item (one per key) across flows: worst severity and effort, summed impact."""
+    it = items.setdefault(f["key"], {"key": f["key"], "component": f["component"], "criteria": set(),
+                                     "summary": f["summary"], "fix": f.get("fix", ""), "flows": [],
+                                     "severity": f["severity"], "effort": f["effort"], "impact": 0, "verified": set(),
+                                     "who": f["who"], "proof": [],
+                                     "design": f.get("design", "none"), "design_why": f.get("design_why", "")})
+    it["criteria"].update(f["criteria"])
+    it["proof"] += [pr for pr in f["proof"] if pr not in it["proof"]]
+    it["verified"].add(f["verified"])
+    if fl["flow"] not in it["flows"]:
+        it["flows"].append(fl["flow"])
+    it["severity"] = max(it["severity"], f["severity"], key=SEVERITY.get)
+    it["effort"] = max(it["effort"], f["effort"], key=EFFORT.get)
+    if DESIGN[f.get("design", "none")] > DESIGN[it["design"]]:
+        it["design"], it["design_why"] = f["design"], f.get("design_why", "")
+    it["impact"] += flow_impact(fl, f["severity"])
+
+
+def flow_row(fl):
+    """A flow's row for the report: findings per severity, effort points, impact and whether a blocker stops it."""
+    counts = {s: 0 for s in SEVERITY}
+    for f in fl["findings"]:
+        counts[f["severity"]] += 1
+    effort = sum(EFFORT[e] for e in {f["key"]: f["effort"] for f in fl["findings"]}.values())
+    return {"flow": fl["flow"], "title": fl["title"], "area": fl["area"], "public": bool(fl.get("public")),
+            "usage": fl["usage"], "counts": counts, "effort_points": effort, "blocked": counts["blocker"] > 0,
+            "impact": sum(flow_impact(fl, f["severity"]) for f in fl["findings"])}
+
+
+def rollup(run, cat=None):
+    """Rolls a run's flows up into criteria, flows and items, best value first, and writes rollup.json, acr.md,
+    flows.md, items.md and report.html in the run; returns the data."""
+    flows = [fl for _, fl in load_flows(run)]
+    criteria = [r for r in (criterion_row(c, flows) for c in (cat or load_catalogue())) if r]
+    items = {}
+    for fl in flows:
+        for f in fl["findings"]:
+            add_to_item(items, fl, f)
+    flow_rows = sorted((flow_row(fl) for fl in flows), key=lambda r: -r["impact"])
+    item_rows = sorted(({**it, "criteria": sorted(it["criteria"]), "verified": sorted(it["verified"])}
+                        for it in items.values()),
+                       key=lambda r: (-r["impact"] / EFFORT[r["effort"]], r["key"]))
+    data = {"criteria": criteria, "flows": flow_rows, "items": item_rows}
+    run = Path(run)
+    write(run / "rollup.json", json.dumps(data, indent=1) + "\n")
+    write(run / "acr.md", acr_md(criteria, flows))
+    write(run / "flows.md", flows_md(flow_rows))
+    write(run / "items.md", items_md(item_rows))
+    write(run / "report.html", page(run, data))
+    return data
+
+
+def acr_md(criteria, flows):
+    """The draft conformance report (ACR) as a markdown table."""
+    lines = ["# Accessibility Conformance Report (draft)", "",
+             "Draft for internal use. Before it reaches a customer an accessibility expert reviews it.",
+             "Measured against WCAG 2.2 levels A and AA, which is EN 301 549 V4.1.1 chapter 9; EN 301 549",
+             "rows beyond chapter 9 appear only where a flow checked them.",
+             f"Flows evaluated: {', '.join(fl['flow'] for fl in flows)}.", "",
+             "| criterion | level | conformance | remarks |", "| --- | --- | --- | --- |"]
+    for c in criteria:
+        remarks = [f"{f['flow']}: {f['summary']} ({f['verified']})" for f in c["failing"]]
+        if c["status"] == "Supports":
+            remarks.append(f"checked in {', '.join(c['passing'])}")
+        remarks += c["not_applicable"]
+        if c["remark"]:
+            remarks.append(c["remark"])
+        lines.append(f"| {c['id']} {c['name']} | {c['level']} | {c['status']} | {'<br>'.join(remarks)} |")
+    return "\n".join(lines) + "\n"
+
+
+def flows_md(rows):
+    """The flows table, by impact, as markdown."""
+    lines = ["# Flows by impact", "", "| flow | area | public | usage | blocker | serious | moderate | minor | impact | effort points |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in rows:
+        c = r["counts"]
+        lines.append(f"| {r['title']} (`{r['flow']}`) | {r['area']} | {'yes' if r['public'] else ''} | {r['usage']} | "
+                     f"{c['blocker']} | {c['serious']} | {c['moderate']} | {c['minor']} | {r['impact']} | {r['effort_points']} |")
+    return "\n".join(lines) + "\n"
+
+
+def items_md(rows):
+    """The fixes table, best value first, as markdown."""
+    lines = ["# Items, best value first", "", "One item per fix (component + problem), whatever the number of flows it shows in.", "",
+             ("Design call: how likely the fix changes behaviour or looks that product/design must decide first "
+              "(likely, maybe, none)."), "",
+             "| item | component | criteria | severity | effort | design call | flows | fix |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for r in rows:
+        lines.append(f"| {r['summary']} (`{r['key']}`) | {r['component']} | {', '.join(r['criteria'])} | {r['severity']} | "
+                     f"{r['effort']} | {design_cell(r)} | {', '.join(r['flows'])} | {r['fix']} |")
+    return "\n".join(lines) + "\n"
+
+
+def design_cell(r):
+    """The design call of an item with its reason, or `none`."""
+    return r["design"] if r["design"] == "none" else f"{r['design']}: {r['design_why']}"
+
+
+def esc(text):
+    return html.escape(str(text), quote=True)
+
+
+def proof_html(paths):
+    """Proof files as HTML: images as thumbnails, other files as links."""
+    imgs = [f'<a href="{esc(p)}"><img src="{esc(p)}" alt="{esc(Path(p).name)}" loading="lazy"></a>'
+            for p in paths if p.lower().endswith(IMAGES)]
+    files = [f'<a href="{esc(p)}">{esc(Path(p).name)}</a>' for p in paths if not p.lower().endswith(IMAGES)]
+    return f'<div class="proof">{"".join(imgs)}</div><p>{" · ".join(files)}</p>'
+
+
+def design_tag(it):
+    return "" if it["design"] == "none" else f'<span class="tag">design call {esc(it["design"])}</span>'
+
+
+def design_p(it):
+    """The design call paragraph of an item; empty when it needs none."""
+    if it["design"] == "none":
+        return ""
+    return f'<p><b>Design call ({esc(it["design"])}):</b> {esc(it["design_why"])}</p>'
+
+
+def item_html(it, names):
+    """One fix as an expandable HTML block: who it hurts, the fix, flows, criteria and proof."""
+    crit = ", ".join(f"{esc(c)} {esc(names.get(c, ''))}" for c in it["criteria"]) or "best practice"
+    return (f'<details class="{it["severity"]}"><summary><span class="dot"></span><b>{esc(it["summary"])}</b>'
+            f'<span class="tag">{esc(it["component"])}</span><span class="tag">effort {it["effort"]}</span>'
+            f'{design_tag(it)}'
+            f'<span class="tag">{len(it["flows"])} flow{"s" if len(it["flows"]) != 1 else ""}</span></summary>'
+            f'<div class="body"><p><span class="sev">{it["severity"].capitalize()}</span> for {esc(it["who"])}.</p>'
+            f'<p><b>Fix:</b> {esc(it["fix"] or "not proposed yet")}</p>{design_p(it)}'
+            f'<p><b>Flows:</b> {esc(", ".join(it["flows"]))}</p>'
+            f'<p><b>Criteria:</b> {crit}</p><p><b>Verified by:</b> {esc(", ".join(it["verified"]))}</p>'
+            f'{proof_html(it["proof"])}<p class="muted"><code>{esc(it["key"])}</code></p></div></details>')
+
+
+def flow_tr(r):
+    """One flow's HTML table row."""
+    c = r["counts"]
+    cells = "".join(f'<td class="{s}"><span class="sev">{c[s] or ""}</span></td>' for s in SEVERITY)
+    return (f'<tr><td>{esc(r["title"])}{" <span class=tag>public</span>" if r["public"] else ""}</td>'
+            f'<td>{esc(r["area"])}</td><td>{esc(r["usage"])}</td>{cells}<td>{r["effort_points"]}</td></tr>')
+
+
+def acr_tr(c):
+    """One criterion's HTML table row in the conformance draft."""
+    notes = [f'{esc(f["flow"])}: {esc(f["summary"])}' for f in c["failing"]] + [esc(n) for n in c["not_applicable"]]
+    name = f'<a href="{esc(c["url"])}">{esc(c["name"])}</a>' if c["url"] else esc(c["name"])
+    return (f'<tr><td>{esc(c["id"])} {name}</td><td>{esc(c["level"])}</td>'
+            f'<td class="st-{c["status"].split()[0]}">{esc(c["status"])}</td><td>{"<br>".join(notes)}</td></tr>')
+
+
+def page(run, data):
+    """The run's report.html: severity and criteria tiles, fixes, flows and the conformance draft."""
+    items, flows, crit = data["items"], data["flows"], data["criteria"]
+    names = {c["id"]: c["name"] for c in crit}
+    sev = {s: sum(1 for i in items if i["severity"] == s) for s in SEVERITY}
+    order = ("Does Not Support", "Partially Supports", "Supports", "Not Applicable", "Not Evaluated")
+    status = {st: sum(1 for c in crit if c["status"] == st) for st in order}
+    fix_tiles = "".join(f'<div class="tile {s}"><b class="sev">{n}</b><span class="dot"></span>{s}</div>' for s, n in sev.items())
+    crit_tiles = "".join(f'<div class="tile"><b class="st-{st.split()[0]}">{n}</b>{esc(st)}</div>' for st, n in status.items() if n)
+    tiles = (f'<p class="muted">Fixes by severity</p><div class="tiles">{fix_tiles}</div>'
+             f'<p class="muted">Criteria</p><div class="tiles">{crit_tiles}</div>')
+    blocked = [r["title"] for r in flows if r["blocked"]]
+    lead = (f"People who use only a keyboard or a screen reader can't finish: {esc(', '.join(blocked))}."
+            if blocked else "No flow checked so far stops a user completely.")
+    sevh = "".join(f"<th>{s}</th>" for s in SEVERITY)
+    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accessibility: {esc(Path(run).name)}</title>{h0_page.style(CSS)}</head><body><main>
+<h1>Accessibility check</h1><p class="meta">Run {esc(Path(run).name)} · {len(flows)} flows checked · {len(items)} fixes</p>
+<p>{lead}</p>{tiles}
+<h2>Fixes, best value first</h2><p class="muted">One row per fix, however many flows it shows in. Open a row for who it hurts, the fix and the proof.</p>
+{"".join(item_html(i, names) for i in items) or '<p class="muted">No problems found.</p>'}
+<h2>Where people get stuck</h2><div class="tw"><table><thead><tr><th>Flow</th><th>Area</th><th>Used</th>{sevh}<th>Effort points</th></tr></thead>
+<tbody>{"".join(flow_tr(r) for r in flows)}</tbody></table></div>
+<h2>Conformance draft (ACR)</h2><p class="muted">Draft for internal use; an accessibility expert reviews it before any customer sees it.
+"Not Evaluated" means no flow checked it yet.</p>
+<div class="tw"><table><thead><tr><th>Criterion</th><th>Level</th><th>Status</th><th>Remarks</th></tr></thead>
+<tbody>{"".join(acr_tr(c) for c in crit)}</tbody></table></div>
+</main></body></html>
+"""
+
+
+def checked_again(item, criteria):
+    """Whether a newer run's criteria rows show one of the item's criteria checked again in a flow the item was
+    in."""
+    flows = set(item["flows"])
+    for c in criteria:
+        if c["id"] in item["criteria"] and flows & (set(c["passing"]) | {f["flow"] for f in c["failing"]}):
+            return True
+    return False
+
+
+def diff(old_run, new_run):
+    """Writes new_run/diff.md: fixed, new, better and worse items and criteria whose status changed; returns
+    the counts. An item counts as fixed only when one of its criteria was checked again in a flow it was in."""
+    with (Path(old_run) / "rollup.json").open(encoding="utf-8") as f:
+        old = json.load(f)
+    with (Path(new_run) / "rollup.json").open(encoding="utf-8") as f:
+        new = json.load(f)
+    oi = {i["key"]: i for i in old["items"]}
+    ni = {i["key"]: i for i in new["items"]}
+    fixed = [oi[k] for k in oi if k not in ni and checked_again(oi[k], new["criteria"])]
+    added = [ni[k] for k in ni if k not in oi]
+    better = [(oi[k], ni[k]) for k in ni if k in oi and SEVERITY[ni[k]["severity"]] < SEVERITY[oi[k]["severity"]]]
+    worse = [(oi[k], ni[k]) for k in ni if k in oi and SEVERITY[ni[k]["severity"]] > SEVERITY[oi[k]["severity"]]]
+    oc = {c["id"]: c["status"] for c in old["criteria"]}
+    status = [(c["id"], c["name"], oc[c["id"]], c["status"]) for c in new["criteria"]
+              if c["id"] in oc and oc[c["id"]] != c["status"]]
+    lines = [f"# Since {Path(old_run).name}", ""]
+    for title, rows in (("Fixed", [f"- {i['summary']} (`{i['key']}`)" for i in fixed]),
+                        ("New", [f"- {i['severity']}: {i['summary']} (`{i['key']}`)" for i in added]),
+                        ("Better", [f"- {n['summary']}: {o['severity']} → {n['severity']}" for o, n in better]),
+                        ("Worse", [f"- {n['summary']}: {o['severity']} → {n['severity']}" for o, n in worse]),
+                        ("Criteria that changed", [f"- {cid} {name}: {a} → {b}" for cid, name, a, b in status])):
+        lines += [f"## {title}", ""] + (rows or ["- none"]) + [""]
+    write(Path(new_run) / "diff.md", "\n".join(lines))
+    return {"fixed": len(fixed), "new": len(added), "better": len(better), "worse": len(worse), "criteria": len(status)}
+
+
+def main(argv):
+    """Runs the catalogue, check, rollup or diff command; returns the exit code (1 for problems, 2 for bad usage)."""
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd, args = argv[0], argv[1:]
+    if cmd == "catalogue" and len(args) == 3:
+        print(f"{len(catalogue(*args))} criteria")
+        return 0
+    if cmd in ("check", "rollup") and len(args) == 1:
+        bad = problems(args[0])
+        if bad:
+            print("\n".join(bad), file=sys.stderr)
+            return 1
+        if cmd == "rollup":
+            data = rollup(args[0])
+            worst = sum(1 for r in data["flows"] if r["blocked"])
+            print(f"{len(data['items'])} items, {len(data['flows'])} flows ({worst} blocked), report.html acr.md flows.md items.md written")
+        else:
+            print("ok")
+        return 0
+    if cmd == "diff" and len(args) == 2:
+        print(json.dumps(diff(*args)))
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2

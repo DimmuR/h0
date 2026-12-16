@@ -1,0 +1,43 @@
+# h0's default workflow. A project's _h0_context/project/workflow.yaml lists only what differs:
+# mappings merge key by key (steps: {test: {word: …}} changes one word); a list or a value replaces.
+schema: 1
+
+# Who is the team on a PR: GitHub author associations whose comments h0 acts on by itself.
+team: [OWNER, MEMBER, COLLABORATOR]
+
+# Review bots the project trusts. People are checked by `team`; bots can't be, so only the logins
+# listed here count (any other bot is never an ask). Per bot:
+#   name: what the pages call it
+#   logins: its GitHub logins, without "[bot]"
+#   counts_when: a regex; only a comment matching it asks for something (no regex: every comment)
+# A bot gets no reply: a fix commit named for what it fixes is the answer.
+bots: []
+
+# Whether work ends in a pull request (false: tested work is merged by hand, no PR stages or words).
+prs: true
+
+# The stages each kind of task runs, per lane: a subset of h0's stages, in h0's order.
+lanes:
+  change:
+    lean: [refine, implement, self-check, handover]
+    full: [refine, plan, plan-check, implement, self-check, proof, pr-draft, handover]
+  feedback:
+    lean: [snapshot, decide, fix, self-check, replies]
+    full: [snapshot, assess, decide, fix, self-check, replies]
+
+# Round caps: self-check rounds per stage run, rounds a PR on auto may start without the user.
+caps:
+  self_check_rounds: 3
+  auto_rounds: 5
+
+# What a task waiting for the user shows, per step (h0 decides which step a task is at; the project
+# decides how it reads). word: the row's word; turn: you | them; cmd: offered command ({id} = the task).
+# test may be `skip: true`: tested work goes straight to its next step.
+steps:
+  test: {word: test it, turn: you, cmd: "/h0-hub {id} works"}
+  send: {word: ready to send, turn: you}
+  pr-ready: {word: make PR, turn: you}
+  merge-ready: {word: merge, turn: you, cmd: "/h0-hub {id} merged"}
+  pr-open: {word: in review, turn: them}
+  replies: {word: replies ready, turn: you, cmd: "/h0-hub replies {id}"}
+  your-ok: {word: your OK, turn: you}

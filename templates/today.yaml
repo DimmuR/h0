@@ -1,0 +1,25 @@
+# h0-today configuration: copy to <h0 checkout>/_h0_context/machine/today.yaml and keep only what you change.
+# Everything is optional; without this file h0-today uses the defaults below.
+
+# Folders whose */_h0_context are your projects.
+roots:
+  - ~/workspace
+
+# Projects (folder names) to leave out.
+exclude: []
+
+# GitHub repos to watch that have no h0 project (review requests and your PRs there).
+repos: []
+
+# Undated "for later" notes: "count" (one number per project) or "list".
+undated: count
+
+# What matters most to you, in your own words. h0-today ranks and words the day by it.
+priorities: |
+  Others waiting on me come first (review requests), then my PRs with changes requested
+  or failing CI, then what is due today.
+
+# Your own links, listed under "Links" in the day page's sidebar.
+links: []
+#  - title: Open items
+#    url: https://example.com/your-checklist

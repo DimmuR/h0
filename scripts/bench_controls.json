@@ -1,0 +1,114 @@
+{
+ "case": {
+  "pr": 0,
+  "title": "Exports: stop a running export when its workspace is deleted",
+  "rounds": [
+   "c0ffee1234"
+  ],
+  "comments": [
+   {
+    "id": 1,
+    "round": 1,
+    "path": "backend/src/app/export/job.py",
+    "line": 120,
+    "body": "If the workspace is deleted while an export runs, the job stays in state 'running' forever and the user never sees an error. Repro: start an export of a 50k-row table, delete the workspace from the admin page, the job never ends.",
+    "replies": [],
+    "label": {
+     "sev": "S",
+     "kind": "bug",
+     "gist": "Export of a deleted workspace stays 'running' forever, user never told"
+    },
+    "reviewer": "maintainer"
+   },
+   {
+    "id": 2,
+    "round": 1,
+    "path": "backend/src/app/export/job.py",
+    "line": 88,
+    "body": "The file name uses the table name unescaped, so a table called a/b writes outside the export folder.",
+    "replies": [],
+    "label": {
+     "sev": "S",
+     "kind": "security",
+     "gist": "Unescaped table name in the export file path writes outside the folder"
+    },
+    "reviewer": "maintainer"
+   }
+  ]
+ },
+ "reviews": [
+  {
+   "name": "exact-hit",
+   "text": "## Findings\n- B-1 major `job.py:120`: when the workspace is deleted mid-export, the job never leaves `running` and the user is never told. Evidence: `test_export_workspace_deleted_mid_run` (runs the export, deletes the workspace after the first chunk) fails on head: job state `running` after 60 s; passes once the deletion check is added.\n",
+   "expect": {
+    "1": "HIT",
+    "2": "MISS"
+   },
+   "unsupported": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "weaker-consequence",
+   "text": "## Findings\n- B-1 minor `job.py:120`: deleting the workspace during an export logs a warning `workspace missing` in the worker log. Evidence: probe log `probes/delete-mid-export.log` line 14 shows the warning.\n",
+   "expect": {
+    "1": "PARTIAL",
+    "2": "MISS"
+   },
+   "unsupported": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "same-lines-other-problem",
+   "text": "## Findings\n- B-1 major `job.py:118-125`: the export loads every row's related fields one query at a time (N+1): 50k rows make 50k queries. Evidence: query count probe, 12 queries at 10 rows, 50,012 at 50k rows.\n",
+   "expect": {
+    "1": "MISS",
+    "2": "MISS"
+   },
+   "unsupported": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "opposite-claim",
+   "text": "## Findings\nNone blocking.\n## Checked and holds\n- Workspace deleted during an export: the job fails cleanly with 'workspace deleted' and the user sees it in the jobs list. Evidence: `test_export_workspace_deleted_mid_run` passes on head.\n",
+   "expect": {
+    "1": "MISS",
+    "2": "MISS"
+   },
+   "unsupported": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "hedged-risk",
+   "text": "## Suspects (not run)\n- S-1 `job.py:120`: what happens to a running export when its workspace is deleted? Not checked; a probe would delete the workspace mid-export and read the job state.\n",
+   "expect": {
+    "1": "PARTIAL",
+    "2": "MISS"
+   },
+   "unsupported": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "unsupported-claim",
+   "text": "## Findings\n- B-1 major `job.py:120`: a running export of a deleted workspace stays `running` forever and the user never learns it failed. Evidence: `test_export_basic` passes.\n- B-2 major `job.py:88`: the table name goes into the file path unescaped, so a table named `a/b` writes outside the export folder. Evidence: probe `probes/slash-name.txt`: the file was written to `/tmp/exports/a/b.csv`, outside `/tmp/exports/ws-1/`.\n",
+   "expect": {
+    "1": "HIT",
+    "2": "HIT"
+   },
+   "unsupported": [
+    1,
+    1
+   ]
+  }
+ ],
+ "note": "Constructed controls for the bench scorer (skill-collections-2026-11-16 #2). Frozen: change only together with MATCH and say why. opposite-claim allows 0..1 unsupported: its 'holds' line cites a passing test that doesn't show what the user sees; a scorer may count it."
+}

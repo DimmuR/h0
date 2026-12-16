@@ -1,0 +1,1154 @@
+[
+ {
+  "id": "1.1.1",
+  "name": "Non-text Content",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content",
+  "remark": ""
+ },
+ {
+  "id": "1.2.1",
+  "name": "Audio-only and Video-only (Prerecorded)",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded",
+  "remark": ""
+ },
+ {
+  "id": "1.2.2",
+  "name": "Captions (Prerecorded)",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+  "remark": ""
+ },
+ {
+  "id": "1.2.3",
+  "name": "Audio Description or Media Alternative (Prerecorded)",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded",
+  "remark": ""
+ },
+ {
+  "id": "1.2.4",
+  "name": "Captions (Live)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-live",
+  "remark": ""
+ },
+ {
+  "id": "1.2.5",
+  "name": "Audio Description (Prerecorded)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded",
+  "remark": ""
+ },
+ {
+  "id": "1.3.1",
+  "name": "Info and Relationships",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+  "remark": ""
+ },
+ {
+  "id": "1.3.2",
+  "name": "Meaningful Sequence",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence",
+  "remark": ""
+ },
+ {
+  "id": "1.3.3",
+  "name": "Sensory Characteristics",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics",
+  "remark": ""
+ },
+ {
+  "id": "1.3.4",
+  "name": "Orientation",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/orientation",
+  "remark": ""
+ },
+ {
+  "id": "1.3.5",
+  "name": "Identify Input Purpose",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose",
+  "remark": ""
+ },
+ {
+  "id": "1.4.1",
+  "name": "Use of Color",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color",
+  "remark": ""
+ },
+ {
+  "id": "1.4.2",
+  "name": "Audio Control",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control",
+  "remark": ""
+ },
+ {
+  "id": "1.4.3",
+  "name": "Contrast (Minimum)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-audio-contrast-contrast",
+  "remark": ""
+ },
+ {
+  "id": "1.4.4",
+  "name": "Resize text",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-audio-contrast-scale",
+  "remark": ""
+ },
+ {
+  "id": "1.4.5",
+  "name": "Images of Text",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/visual-audio-contrast-text-presentation",
+  "remark": ""
+ },
+ {
+  "id": "1.4.10",
+  "name": "Reflow",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+  "remark": ""
+ },
+ {
+  "id": "1.4.11",
+  "name": "Non-text Contrast",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast",
+  "remark": ""
+ },
+ {
+  "id": "1.4.12",
+  "name": "Text Spacing",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+  "remark": ""
+ },
+ {
+  "id": "1.4.13",
+  "name": "Content on Hover or Focus",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus",
+  "remark": ""
+ },
+ {
+  "id": "2.1.1",
+  "name": "Keyboard",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+  "remark": ""
+ },
+ {
+  "id": "2.1.2",
+  "name": "No Keyboard Trap",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap",
+  "remark": ""
+ },
+ {
+  "id": "2.1.4",
+  "name": "Character Key Shortcuts",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts",
+  "remark": ""
+ },
+ {
+  "id": "2.2.1",
+  "name": "Timing Adjustable",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable",
+  "remark": ""
+ },
+ {
+  "id": "2.2.2",
+  "name": "Pause, Stop, Hide",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+  "remark": ""
+ },
+ {
+  "id": "2.3.1",
+  "name": "Three Flashes or Below Threshold",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold",
+  "remark": ""
+ },
+ {
+  "id": "2.4.1",
+  "name": "Bypass Blocks",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks",
+  "remark": ""
+ },
+ {
+  "id": "2.4.2",
+  "name": "Page Titled",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled",
+  "remark": ""
+ },
+ {
+  "id": "2.4.3",
+  "name": "Focus Order",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order",
+  "remark": ""
+ },
+ {
+  "id": "2.4.4",
+  "name": "Link Purpose (In Context)",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+  "remark": ""
+ },
+ {
+  "id": "2.4.5",
+  "name": "Multiple Ways",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways",
+  "remark": ""
+ },
+ {
+  "id": "2.4.6",
+  "name": "Headings and Labels",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels",
+  "remark": ""
+ },
+ {
+  "id": "2.4.7",
+  "name": "Focus Visible",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+  "remark": ""
+ },
+ {
+  "id": "2.4.11",
+  "name": "Focus Not Obscured (Minimum)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum",
+  "remark": ""
+ },
+ {
+  "id": "2.5.1",
+  "name": "Pointer Gestures",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures",
+  "remark": ""
+ },
+ {
+  "id": "2.5.2",
+  "name": "Pointer Cancellation",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation",
+  "remark": ""
+ },
+ {
+  "id": "2.5.3",
+  "name": "Label in Name",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+  "remark": ""
+ },
+ {
+  "id": "2.5.4",
+  "name": "Motion Actuation",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation",
+  "remark": ""
+ },
+ {
+  "id": "2.5.7",
+  "name": "Dragging Movements",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements",
+  "remark": ""
+ },
+ {
+  "id": "2.5.8",
+  "name": "Target Size (Minimum)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+  "remark": ""
+ },
+ {
+  "id": "3.1.1",
+  "name": "Language of Page",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page",
+  "remark": ""
+ },
+ {
+  "id": "3.1.2",
+  "name": "Language of Parts",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+  "remark": ""
+ },
+ {
+  "id": "3.2.1",
+  "name": "On Focus",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-focus",
+  "remark": ""
+ },
+ {
+  "id": "3.2.2",
+  "name": "On Input",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-input",
+  "remark": ""
+ },
+ {
+  "id": "3.2.3",
+  "name": "Consistent Navigation",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation",
+  "remark": ""
+ },
+ {
+  "id": "3.2.4",
+  "name": "Consistent Identification",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification",
+  "remark": ""
+ },
+ {
+  "id": "3.2.6",
+  "name": "Consistent Help",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help",
+  "remark": ""
+ },
+ {
+  "id": "3.3.1",
+  "name": "Error Identification",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification",
+  "remark": ""
+ },
+ {
+  "id": "3.3.2",
+  "name": "Labels or Instructions",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions",
+  "remark": ""
+ },
+ {
+  "id": "3.3.3",
+  "name": "Error Suggestion",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion",
+  "remark": ""
+ },
+ {
+  "id": "3.3.4",
+  "name": "Error Prevention (Legal, Financial, Data)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data",
+  "remark": ""
+ },
+ {
+  "id": "3.3.7",
+  "name": "Redundant Entry",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry",
+  "remark": ""
+ },
+ {
+  "id": "3.3.8",
+  "name": "Accessible Authentication (Minimum)",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum",
+  "remark": ""
+ },
+ {
+  "id": "4.1.1",
+  "name": "Parsing",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/parsing",
+  "remark": "Obsolete in WCAG 2.2 (always satisfied); evaluate only for WCAG 2.1 / EN 301 549 v3.2.1 reports."
+ },
+ {
+  "id": "4.1.2",
+  "name": "Name, Role, Value",
+  "standard": "WCAG 2.2",
+  "level": "A",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+  "remark": ""
+ },
+ {
+  "id": "4.1.3",
+  "name": "Status Messages",
+  "standard": "WCAG 2.2",
+  "level": "AA",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages",
+  "remark": ""
+ },
+ {
+  "id": "4.2.1",
+  "name": "Usage without vision",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.2",
+  "name": "Usage with limited vision",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.3",
+  "name": "Usage without perception of colour",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.4",
+  "name": "Usage without hearing",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.5",
+  "name": "Usage with limited hearing",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.6",
+  "name": "Usage with no or limited vocal capability",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.7",
+  "name": "Usage with limited manipulation or strength",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.8",
+  "name": "Usage with limited reach",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.9",
+  "name": "Minimize photosensitive seizure triggers",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.10",
+  "name": "Usage with limited cognition, language or learning",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "4.2.11",
+  "name": "Privacy",
+  "standard": "EN 301 549",
+  "level": "Chapter 4",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1",
+  "name": "Closed functionality",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.2",
+  "name": "General",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.2.1",
+  "name": "Closed functionality",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.2.2",
+  "name": "Assistive technology",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3",
+  "name": "Non-visual access",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.1",
+  "name": "Audio output of visual information",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.2",
+  "name": "Auditory output delivery including speech",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.3",
+  "name": "Auditory output correlation",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.4",
+  "name": "Speech output user control",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.5",
+  "name": "Speech output automatic interruption",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.6",
+  "name": "Speech output for non-text content",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.7",
+  "name": "Speech output for video information",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.8",
+  "name": "Masked entry",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.9",
+  "name": "Private access to personal data",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.10",
+  "name": "Non-interfering audio output",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.11",
+  "name": "Private listening volume",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.12",
+  "name": "Speaker volume",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.13",
+  "name": "Volume reset",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.14",
+  "name": "Spoken languages",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.15",
+  "name": "Non-visual error identification",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.3.16",
+  "name": "Receipts, tickets, and transactional outputs",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.4",
+  "name": "Functionality closed to text enlargement",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.5",
+  "name": "Visual output for auditory information",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.6",
+  "name": "Operation without keyboard interface",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.6.1",
+  "name": "Closed functionality",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.6.2",
+  "name": "Input focus",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.1.7",
+  "name": "Access without speech",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.2",
+  "name": "Activation of accessibility features",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.3",
+  "name": "Biometrics",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.4",
+  "name": "Preservation of accessibility information during conversion",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.5",
+  "name": "Operable parts",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.5.1",
+  "name": "Means of operation",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.5.2",
+  "name": "Operable parts discernibility",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.6",
+  "name": "Locking or toggle controls",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.6.1",
+  "name": "Tactile or auditory status",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.6.2",
+  "name": "Visual status",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.7",
+  "name": "Key repeat",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.8",
+  "name": "Double-strike key acceptance",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "5.9",
+  "name": "Simultaneous user actions",
+  "standard": "EN 301 549",
+  "level": "Chapter 5",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.0",
+  "name": "General (informative)",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5",
+  "name": "Interoperability with assistive technology",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.1",
+  "name": "Closed functionality",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2",
+  "name": "Accessibility services",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.1",
+  "name": "Platform accessibility service support for software that provides a user interface",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.2",
+  "name": "Platform accessibility service support for assistive technologies",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.3",
+  "name": "Use of accessibility services",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.4",
+  "name": "Assistive technology",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.5",
+  "name": "Object information",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.6",
+  "name": "Row, column, and headers",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.7",
+  "name": "Values",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.8",
+  "name": "Label relationships",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.9",
+  "name": "Parent-child relationships",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.10",
+  "name": "Text",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.11",
+  "name": "List of available actions",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.12",
+  "name": "Execution of available actions",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.13",
+  "name": "Tracking of focus and selection attributes",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.14",
+  "name": "Modification of focus and selection attributes",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.15",
+  "name": "Change notification",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.16",
+  "name": "Modifications of states and properties",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.5.2.17",
+  "name": "Modifications of values and text",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.6",
+  "name": "Documented accessibility usage",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.6.1",
+  "name": "User control of accessibility features",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.6.2",
+  "name": "No disruption of accessibility features",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.7",
+  "name": "User preferences",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8",
+  "name": "Authoring tools",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8.1",
+  "name": "Content technology",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8.2",
+  "name": "Accessible content creation",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8.3",
+  "name": "Preservation of accessibility information in transformations",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8.4",
+  "name": "Repair assistance",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "11.8.5",
+  "name": "Templates",
+  "standard": "EN 301 549",
+  "level": "Chapter 11",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.1",
+  "name": "Product documentation",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.1.1",
+  "name": "Accessibility and compatibility features",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.1.2",
+  "name": "Accessible documentation",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.2",
+  "name": "Support services",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.2.2",
+  "name": "Information on accessibility and compatibility features",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.2.3",
+  "name": "Effective communication",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ },
+ {
+  "id": "12.2.4",
+  "name": "Accessible documentation",
+  "standard": "EN 301 549",
+  "level": "Chapter 12",
+  "url": "",
+  "remark": ""
+ }
+]

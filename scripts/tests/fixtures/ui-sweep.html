@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body { font: 14px sans-serif; margin: 20px; }
+.picker { width: 272px; overflow: auto; }
+.picker .grid { display: grid; grid-template-columns: repeat(7, 36px); gap: 4px; padding: 8px; }
+.picker .grid span { height: 32px; background: #ddd; }
+.list { border: 1px solid #ccc; width: 400px; }
+.list .row { padding: 8px; border-bottom: 1px solid #ccc; }
+.label { width: 80px; overflow: hidden; white-space: nowrap; }
+.ok-label { width: 80px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fine { border: 1px solid #ccc; width: 400px; }
+.fine .row { padding: 8px; border-bottom: 1px solid #ccc; }
+.fine .row:last-child { border-bottom: none; }
+</style></head><body>
+<div class="picker"><div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div style="height:400px"></div></div>
+<div class="list"><div class="row">one</div><div class="row">two</div></div>
+<div class="fine"><div class="row">one</div><div class="row">two</div></div>
+<div class="label">A rather long label that does not fit</div>
+<div class="ok-label">A rather long label that does not fit</div>
+</body></html>

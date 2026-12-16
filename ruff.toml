@@ -1,0 +1,4 @@
+line-length = 120
+
+[lint]
+select = ["SIM115", "B", "E9", "F", "I", "UP031", "UP032", "ISC004", "W605", "PLW1510"]
